@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>寵物旅館與美容預約系統</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">寵物旅館與美容預約系統</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+      <div id="mainNav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><button class="nav-link btn btn-link active" onclick="showPage('owner')">飼主端</button></li>
+          <li class="nav-item"><button class="nav-link btn btn-link" onclick="showPage('reception')">櫃台端</button></li>
+          <li class="nav-item"><button class="nav-link btn btn-link" onclick="showPage('groomer')">美容師端</button></li>
+          <li class="nav-item"><button class="nav-link btn btn-link" onclick="showPage('admin')">管理者端</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-warning text-dark mb-3">HTML5 + CSS3 + JavaScript + Bootstrap</span>
+          <h1 class="display-5 fw-bold">寵物住宿、美容預約與服務進度管理</h1>
+          <p class="lead mb-4">提供飼主線上預約、櫃台入住檢核、美容師進度更新與管理者後台維護，讓寵物旅館與美容流程更清楚、更有效率。</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-light btn-lg" onclick="showPage('owner')">開始預約</button>
+            <button class="btn btn-outline-light btn-lg" onclick="scrollToDemo()">查看 Demo</button>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="summary-card">
+            <h5 class="fw-bold">系統重點</h5>
+            <ul class="mb-0">
+              <li>飼主可建立寵物資料並提出住宿 / 美容預約</li>
+              <li>櫃台可掃描晶片、檢查疫苗、分配房間</li>
+              <li>美容師可更新預檢、洗澡、烘乾、剪毛狀態</li>
+              <li>管理者可維護房型、服務項目與預約資料</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="demoArea" class="container my-4">
+    <div class="alert alert-info shadow-sm"><strong>Demo 提示：</strong>本系統為前端 Prototype，資料會暫存在瀏覽器 localStorage，不需要後端也能展示操作流程。</div>
+
+    <section id="owner" class="app-page">
+      <div class="page-title"><h2>飼主端</h2><p>飼主登入、建立寵物資料、預約住宿 / 美容、查看服務狀態。</p></div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card app-card">
+            <div class="card-header fw-bold">飼主登入 / 註冊</div>
+            <div class="card-body">
+              <div class="mb-3"><label class="form-label">帳號</label><input id="ownerAccount" class="form-control" value="peggy"></div>
+              <div class="mb-3"><label class="form-label">密碼</label><input id="ownerPassword" type="password" class="form-control" value="123456"></div>
+              <button class="btn btn-primary w-100" onclick="ownerLogin()">登入系統</button>
+              <button class="btn btn-outline-secondary w-100 mt-2" onclick="ownerRegister()">沒有帳號？註冊</button>
+              <div id="ownerLoginResult" class="small text-success mt-2"></div>
+            </div>
+          </div>
+
+          <div class="card app-card mt-4">
+            <div class="card-header fw-bold">新增寵物資料</div>
+            <div class="card-body">
+              <div class="mb-2"><label class="form-label">寵物名稱</label><input id="petName" class="form-control" placeholder="例如：Momo"></div>
+              <div class="mb-2"><label class="form-label">晶片號碼</label><input id="petChip" class="form-control" placeholder="例如：A001"></div>
+              <div class="mb-2"><label class="form-label">疫苗到期日</label><input id="vaccineDate" type="date" class="form-control"></div>
+              <div class="mb-3"><label class="form-label">行為標籤</label><select id="behaviorTag" class="form-select"><option value="親人">親人</option><option value="怕生">怕生</option><option value="具攻擊性">具攻擊性</option></select></div>
+              <button class="btn btn-success w-100" onclick="addPet()">新增寵物</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="card app-card"><div class="card-header fw-bold">我的寵物資料</div><div class="card-body"><div id="petList" class="row g-3"></div></div></div>
+          <div class="row g-4 mt-1">
+            <div class="col-md-6"><div class="card app-card"><div class="card-header fw-bold">住宿預約</div><div class="card-body"><select id="hotelPet" class="form-select mb-2"></select><input id="checkInDate" type="date" class="form-control mb-2"><input id="checkOutDate" type="date" class="form-control mb-2"><select id="roomType" class="form-select mb-3"><option>標準房</option><option>豪華房</option></select><button class="btn btn-primary w-100" onclick="createBooking('住宿')">送出住宿預約</button></div></div></div>
+            <div class="col-md-6"><div class="card app-card"><div class="card-header fw-bold">美容預約</div><div class="card-body"><select id="groomPet" class="form-select mb-2"></select><input id="groomDate" type="date" class="form-control mb-2"><select id="serviceType" class="form-select mb-3"><option>洗澡</option><option>基礎美容</option><option>大修剪</option></select><button class="btn btn-primary w-100" onclick="createBooking('美容')">送出美容預約</button></div></div></div>
+          </div>
+          <div class="card app-card mt-4"><div class="card-header fw-bold">預約結果與服務狀態</div><div class="card-body"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>編號</th><th>寵物</th><th>類型</th><th>日期</th><th>狀態</th></tr></thead><tbody id="bookingTable"></tbody></table></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reception" class="app-page d-none">
+      <div class="page-title"><h2>櫃台端</h2><p>掃描晶片、檢查疫苗、顯示攻擊性提醒、分配房間或發放美容號碼牌。</p></div>
+      <div class="row g-4">
+        <div class="col-lg-5"><div class="card app-card"><div class="card-header fw-bold">晶片掃描與檢核</div><div class="card-body"><label class="form-label">輸入 / 掃描晶片號碼</label><input id="scanChip" class="form-control mb-3" placeholder="例如：A001"><div class="d-flex gap-2 flex-wrap mb-3"><button class="btn btn-outline-primary" onclick="quickScan('A001')">掃描 A001</button><button class="btn btn-outline-primary" onclick="quickScan('B002')">掃描 B002</button><button class="btn btn-primary" onclick="checkPet()">開始檢核</button></div><div id="checkResult"></div></div></div></div>
+        <div class="col-lg-7">
+          <div class="card app-card"><div class="card-header fw-bold">分配房間 / 發放美容號碼牌</div><div class="card-body"><div class="row g-3"><div class="col-md-6"><label class="form-label">房間</label><select id="roomNumber" class="form-select"><option>標準房 101</option><option>標準房 102</option><option>豪華房 201</option></select><button class="btn btn-success w-100 mt-3" onclick="assignRoom()">分配房間</button></div><div class="col-md-6"><label class="form-label">美容號碼牌</label><input id="groomTicket" class="form-control" value="G-008"><button class="btn btn-success w-100 mt-3" onclick="issueTicket()">發放美容號碼牌</button></div></div><div id="receptionActionResult" class="mt-3"></div></div></div>
+          <div class="card app-card mt-4"><div class="card-header fw-bold">今日預約總覽</div><div class="card-body"><div id="receptionBookingList" class="row g-3"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="groomer" class="app-page d-none">
+      <div class="page-title"><h2>美容師端</h2><p>更新寵物美容階段，包含預檢、洗澡、烘乾、剪毛與緊急醫療通知。</p></div>
+      <div class="row g-4">
+        <div class="col-lg-4"><div class="card app-card"><div class="card-header fw-bold">今日美容名單</div><div class="card-body"><div id="groomQueue"></div></div></div></div>
+        <div class="col-lg-8"><div class="card app-card"><div class="card-header fw-bold">美容進度更新</div><div class="card-body"><h5 id="selectedGroomPet">請選擇美容寵物</h5><div class="progress mb-3"><div id="groomProgress" class="progress-bar" style="width: 0%">0%</div></div><div class="d-flex gap-2 flex-wrap"><button class="btn btn-outline-primary" onclick="updateGroomStatus('預檢中', 25)">預檢中</button><button class="btn btn-outline-primary" onclick="updateGroomStatus('洗澡中', 50)">洗澡中</button><button class="btn btn-outline-primary" onclick="updateGroomStatus('烘乾中', 75)">烘乾中</button><button class="btn btn-outline-success" onclick="updateGroomStatus('已完成', 100)">已完成</button><button class="btn btn-danger" onclick="sendEmergency()">緊急醫療通知</button></div><hr><label class="form-label">照片上傳紀錄</label><input type="file" class="form-control mb-2"><button class="btn btn-secondary" onclick="uploadPhoto()">模擬上傳照片</button><div id="groomResult" class="mt-3"></div></div></div></div>
+      </div>
+    </section>
+
+    <section id="admin" class="app-page d-none">
+      <div class="page-title"><h2>管理者端</h2><p>管理房型、服務項目、預約監控與系統資料維護。</p></div>
+      <div class="row g-4">
+        <div class="col-lg-4"><div class="card app-card"><div class="card-header fw-bold">系統統計</div><div class="card-body"><div class="stat-box"><span>寵物資料</span><strong id="petCount">0</strong></div><div class="stat-box"><span>總預約數</span><strong id="bookingCount">0</strong></div><div class="stat-box"><span>待處理預約</span><strong id="pendingCount">0</strong></div></div></div></div>
+        <div class="col-lg-8"><div class="card app-card"><div class="card-header fw-bold">房型與服務項目</div><div class="card-body"><div class="row g-3"><div class="col-md-6"><h6 class="fw-bold">房型設定</h6><ul class="list-group"><li class="list-group-item d-flex justify-content-between">標準房 <span>$800 / 晚</span></li><li class="list-group-item d-flex justify-content-between">豪華房 <span>$1200 / 晚</span></li></ul></div><div class="col-md-6"><h6 class="fw-bold">美容服務</h6><ul class="list-group"><li class="list-group-item d-flex justify-content-between">洗澡 <span>$600</span></li><li class="list-group-item d-flex justify-content-between">基礎美容 <span>$900</span></li><li class="list-group-item d-flex justify-content-between">大修剪 <span>$1500</span></li></ul></div></div></div></div><div class="card app-card mt-4"><div class="card-header fw-bold">預約監控</div><div class="card-body"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>編號</th><th>寵物</th><th>類型</th><th>狀態</th></tr></thead><tbody id="adminBookingTable"></tbody></table></div><button class="btn btn-outline-danger" onclick="resetDemoData()">重置 Demo 資料</button></div></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-white text-center py-3 mt-5"><small>寵物旅館與美容預約系統 Front-End Prototype © 2026</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
